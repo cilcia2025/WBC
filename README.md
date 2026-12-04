@@ -84,7 +84,7 @@ The `example` folder contains daily air temperature, precipitation and relative 
 
 `3`, `1`, `1`, `xOc`, `xRc`, `xRf`, `1`, `3`, `3`, `2`, `1`, `0`, `100`, `bcc`, `bcf`
 
-**Check your installation:** your `bcc.txt`, `bcf.txt` and `WBC_StatsSum.txt` should be identical to the files in `example/expected_output/`. These are the results reported in the software paper (case study, WBC without the delta function, precipitation corrected with WBC-disaggregated).
+**Check your installation:** your `bcc.txt`, `bcf.txt` and `WBC_StatsSum.txt` should be identical to the files in `example/expected_output/`. These are the results of the case study ( WBC without the delta function, precipitation corrected with WBC-disaggregated).
 
 ## Known limitations
 
@@ -93,13 +93,13 @@ The `example` folder contains daily air temperature, precipitation and relative 
 - The trend is corrected through its mean and standard deviation, which suits linear or low-order trends.
 - The CWT has edge effects, so long records are recommended.
 - Bounded variables are clipped to their limits.
-- The precipitation options involve trade-offs (zero days, dry spells, lag-1 autocorrelation); see the paper.
+- The precipitation options involve trade-offs: zero days, dry spells and lag-1 autocorrelation are reproduced differently by the three options.
 
 ## How to cite
 
-Please cite the software paper and the method papers:
+If you use WBC 1.0, please cite the software and the papers that describe the WBC method:
 
-- Kusumastuti, C., Mehrotra, R., & Sharma, A. (in review). Enhancing the fidelity of climate model simulations using Wavelet Bias Correction (WBC). *Environmental Modelling & Software*.
+- Kusumastuti, C., Mehrotra, R., & Sharma, A. (2026). WBC 1.0 – Wavelet-based Bias Correction (Version 1.0) [Computer software]. https://github.com/cilcia2025/WBC
 - Kusumastuti, C., Jiang, Z., Mehrotra, R., & Sharma, A. (2021). *Geophysical Research Letters*. https://doi.org/10.1029/2021GL092953
 - Kusumastuti, C., Jiang, Z., Mehrotra, R., & Sharma, A. (2022). *Geophysical Research Letters*. https://doi.org/10.1029/2022GL100550
 
@@ -107,9 +107,9 @@ Please cite the software paper and the method papers:
 
 | Version | Date | Changes |
 |---|---|---|
-| 1.0 | 2026 | Version described in the software paper. Delta function optional and off by default; WBC-QM sorted by value for the future period; bounded variables clipped; dry raw months kept dry in WBC-disaggregated; input files may have a header line; spectral densities computed from the final bias-corrected series; named figure windows. |
+| 1.0 | 2026 | First public version of the source code. Delta function optional and off by default; WBC-QM sorted by value for the future period; bounded variables clipped; dry raw months kept dry in WBC-disaggregated; input files may have a header line; spectral densities computed from the final bias-corrected series; named figure windows. |
 
-## Licence
+## License
 
 WBC 1.0 is the property of the authors. It is free of charge for non-commercial research and education. Commercial use, modification and redistribution are not permitted without written permission of the authors. See `LICENSE.txt`.
 

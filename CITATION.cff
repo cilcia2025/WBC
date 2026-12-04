@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use WBC 1.0, please cite the software paper and the method papers listed in README.md."
+message: "If you use WBC 1.0, please cite it as below, together with the method papers listed in README.md."
 title: "WBC 1.0 - Wavelet-based Bias Correction"
 version: "1.0"
 authors:
