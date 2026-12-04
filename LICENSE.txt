@@ -1,0 +1,19 @@
+WBC 1.0 - Wavelet-based Bias Correction
+Copyright (c) 2025-2026 Cilcia Kusumastuti, Rajeshwar Mehrotra and Ashish Sharma.
+All rights reserved.
+
+You may download and use WBC 1.0 free of charge, including the standalone
+program, the source code and the example data, for non-commercial research
+and education only. Commercial use is not permitted without written
+permission of the authors.
+
+You may not modify the software or redistribute it, in original or modified
+form, without written permission of the authors.
+
+When you publish results obtained with WBC 1.0, please cite the software
+paper and the method papers listed in README.md.
+
+The software is provided "as is", without warranty of any kind. The authors
+are not liable for any claim, damage or other liability arising from its use.
+
+Contact: cilciakusumastuti@gmail.com

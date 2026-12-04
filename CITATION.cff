@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use WBC 1.0, please cite the software paper and the method papers listed in README.md."
+title: "WBC 1.0 - Wavelet-based Bias Correction"
+version: "1.0"
+authors:
+  - family-names: Kusumastuti
+    given-names: Cilcia
+    email: cilciakusumastuti@gmail.com
+  - family-names: Mehrotra
+    given-names: Rajeshwar
+  - family-names: Sharma
+    given-names: Ashish
+repository-code: "https://github.com/cilcia2025/WBC"
+date-released: "2026-12-04"
+references:
+  - type: article
+    authors:
+      - family-names: Kusumastuti
+        given-names: Cilcia
+      - family-names: Jiang
+        given-names: Ze
+      - family-names: Mehrotra
+        given-names: Rajeshwar
+      - family-names: Sharma
+        given-names: Ashish
+    journal: "Geophysical Research Letters"
+    year: 2021
+    doi: "10.1029/2021GL092953"
+  - type: article
+    authors:
+      - family-names: Kusumastuti
+        given-names: Cilcia
+      - family-names: Jiang
+        given-names: Ze
+      - family-names: Mehrotra
+        given-names: Rajeshwar
+      - family-names: Sharma
+        given-names: Ashish
+    journal: "Geophysical Research Letters"
+    year: 2022
+    doi: "10.1029/2022GL100550"
