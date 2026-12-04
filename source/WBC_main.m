@@ -24,8 +24,11 @@ disp(' ');
 t = input('Define time scale (1 = daily; 2 = monthly) = ');
 disp(' ');
 
-% Optional delta function (off by default)
-useDelta = input('Use the delta function? (1 = NO; 2 = YES) = ');
+% Optional delta function, off by default: pressing Enter (no answer) means NO
+useDelta = input('Use the delta function? (1 = NO; 2 = YES; Enter = NO) = ');
+if isempty(useDelta)
+    useDelta = 1;
+end
 disp(' ');
 setappdata(0, 'WBC_useDelta', useDelta == 2);
 

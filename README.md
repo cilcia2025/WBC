@@ -53,7 +53,7 @@ The program asks the following questions:
 |---|---|
 | Number of variable(s) | number of variable columns |
 | Time scale | 1 = daily; 2 = monthly |
-| Use the delta function? | 1 = NO (default); 2 = YES |
+| Use the delta function? | 1 = NO; 2 = YES; Enter = NO (default) |
 | File names | observed current, raw current, raw future |
 | Type of each variable | 1 = unbounded (e.g. temperature); 2 = bounded (e.g. relative humidity, values clipped to the lower and upper limits); 3 = mixed distribution (e.g. precipitation) |
 | Bias correction procedure (daily data, type 3) | 1 = WBC; 2 = WBC-QM; 3 = WBC-disaggregated |
@@ -65,7 +65,7 @@ The program asks the following questions:
 - **WBC-QM:** WBC followed by an empirical, rank-based quantile matching per calendar month; negative future values left after the matching are set to zero.
 - **WBC-disaggregated:** WBC is applied to monthly totals (negative totals set to zero and the mean restored), and the corrected totals are distributed over the days with the raw model's daily pattern. Recommended for most uses.
 
-**Delta function:** an optional adjustment of the future trend for continuity with the current climate (Kusumastuti et al., 2021). It is off by default.
+**Delta function:** an optional adjustment of the future trend for continuity with the current climate (Kusumastuti et al., 2021). It is off by default and is applied only when the user answers YES.
 
 ## Outputs
 
@@ -82,9 +82,9 @@ Seasons are January–March, April–June, July–September and October–Decemb
 
 The `example` folder contains daily air temperature, precipitation and relative humidity for one grid cell near Sydney, Australia: observed current climate 1979–2014 from the NCEP-DOE Reanalysis II (NCEP2), and raw current (1979–2014) and future (2015–2050) climates of the CMIP6 model MIROC6. Run WBC in that folder with these answers:
 
-`3`, `1`, `1`, `xOc`, `xRc`, `xRf`, `1`, `3`, `3`, `2`, `1`, `0`, `100`, `bcc`, `bcf`
+`3`, `1`, Enter, `xOc`, `xRc`, `xRf`, `1`, `3`, `3`, `2`, `1`, `0`, `100`, `bcc`, `bcf`
 
-**Check your installation:** your `bcc.txt`, `bcf.txt` and `WBC_StatsSum.txt` should be identical to the files in `example/expected_output/`. These are the results of the case study ( WBC without the delta function, precipitation corrected with WBC-disaggregated).
+**Check your installation:** your `bcc.txt`, `bcf.txt` and `WBC_StatsSum.txt` should be identical to the files in `example/expected_output/`. These are the results of the case study (WBC without the delta function, precipitation corrected with WBC-disaggregated).
 
 ## Known limitations
 
@@ -102,6 +102,17 @@ If you use WBC 1.0, please cite the software and the papers that describe the WB
 - Kusumastuti, C., Mehrotra, R., & Sharma, A. (2026). WBC 1.0 – Wavelet-based Bias Correction (Version 1.0) [Computer software]. https://github.com/cilcia2025/WBC
 - Kusumastuti, C., Jiang, Z., Mehrotra, R., & Sharma, A. (2021). *Geophysical Research Letters*. https://doi.org/10.1029/2021GL092953
 - Kusumastuti, C., Jiang, Z., Mehrotra, R., & Sharma, A. (2022). *Geophysical Research Letters*. https://doi.org/10.1029/2022GL100550
+
+## Versions and ongoing development
+
+| Version | Status | Algorithm |
+|---|---|---|
+| **1.0** (tag `v1.0`, this release) | Released and tested with the example data | Amplitude and phase are corrected with time-specific differences between the observations and the model in the current climate, and the same differences are applied to the future climate (stationary bias). The wavelet (oscillating) part of the current climate therefore matches the observations by construction. The delta function is optional and off by default. |
+| **Next version** | Under development; not released and not yet evaluated | (i) amplitudes corrected by quantile mapping for each frequency (time-invariant); (ii) phase correction weighted for each frequency by the steadiness of the phase difference in time, so that a random phase difference is damped; (iii) the current climate corrected by the same rule as the future climate, so that its agreement with the observations is not obtained by construction; (iv) the delta function kept as an option depending on a significant trend in the climate model. It follows the concept of robust bias correction (Mehrotra & Sharma, 2021). |
+
+The next version will be released here with its own version number after it has been evaluated. Version 1.0 will remain available under the tag `v1.0`.
+
+Reference: Mehrotra, R., & Sharma, A. (2021). *Environmental Modelling & Software*, 139, 105019.
 
 ## Version history
 
