@@ -1,5 +1,12 @@
 function [bc_xRc,bc_xRf] = wbcCoreMon(xOc,xRc,xRf)
 
+% WBC 2.0 (user option): stability-weighted WBC, see wbcCore2.m
+opts = wbcSettings();
+if opts.method == 2
+    [bc_xRc,bc_xRf] = wbcCore2(xOc,xRc,xRf);
+    return
+end
+
 % Algorithm of WBC to raw current and future GCM based on the properties
 % of current climate observation
 

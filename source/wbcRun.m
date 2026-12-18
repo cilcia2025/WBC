@@ -2,7 +2,7 @@ function [bcc,bcf,fOc,fRc,fRf,fbcRc,fbcRf,...
     wave_specOc,wave_specRc,wave_specRf,wave_specbcRc,...
     wave_specbcRf] = wbcRun(xOc,xRc,xRf,t,v,pr,uplim,lolim)
 
-% Algorithm of WBC - Wavelet-based Bias Correction (continuous wavelet
+% Algorithm of WBC - Wavelet Bias Correction (continuous wavelet
 % transform, bump wavelet) - for
 % current and future climates
 % t = time scale

@@ -1,4 +1,4 @@
-% Algorithm: WBC - Wavelet-based Bias Correction
+% Algorithm: WBC - Wavelet Bias Correction
 % Created date: 11/07/2023
 
 close all
@@ -7,7 +7,7 @@ clc
 
 % Display text about WBC algorithm
 disp ('=======================================================================')
-disp ('WBC 1.0 Package - A bias correction approach in time-frequency domain')
+disp ('WBC Package v1.1 - A bias correction approach in time-frequency domain')
 disp (' ')
 disp ('Reference: https://doi.org/10.1029/2022GL100550')
 disp (' ')
@@ -24,12 +24,24 @@ disp(' ');
 t = input('Define time scale (1 = daily; 2 = monthly) = ');
 disp(' ');
 
-% Optional delta function, off by default: pressing Enter (no answer) means NO
-useDelta = input('Use the delta function? (1 = NO; 2 = YES; Enter = NO) = ');
-if isempty(useDelta)
-    useDelta = 1;
+% Method: WBC 1.0 by default; pressing Enter (no answer) means WBC 1.0
+method = input('Choose the method (1 = WBC 1.0; 2 = WBC 2.0; Enter = WBC 1.0) = ');
+if isempty(method) || method ~= 2
+    method = 1;
 end
 disp(' ');
+setappdata(0, 'WBC_method', method);
+
+% Optional delta function (WBC 1.0 only), off by default: pressing Enter
+% (no answer) means NO
+useDelta = 1;
+if method == 1
+    useDelta = input('Use the delta function? (1 = NO; 2 = YES; Enter = NO) = ');
+    if isempty(useDelta)
+        useDelta = 1;
+    end
+    disp(' ');
+end
 setappdata(0, 'WBC_useDelta', useDelta == 2);
 
 % Create cell arrays to store outputs

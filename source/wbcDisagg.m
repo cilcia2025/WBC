@@ -22,7 +22,16 @@ monRawf = sum_day2month(xRf);
 [bc_xRc,bc_xRf] = wbcCore(xOc(:,4)',xRc(:,4)',xRf(:,4)');
 
 % WBC for monthly precipitation
-[moncRc,moncRf] = wbcCoreMon(monObsc(:,3)',monRawc(:,3)',monRawf(:,3)');
+opts = wbcSettings();
+if opts.method == 2
+    % WBC 2.0: correct the square root of the monthly totals, then square
+    % back (keeps the corrected monthly totals non-negative)
+    [sq_moncRc,sq_moncRf] = wbcCoreMon(sqrt(max(monObsc(:,3),0))',sqrt(max(monRawc(:,3),0))',sqrt(max(monRawf(:,3),0))');
+    moncRc = max(sq_moncRc,0).^2;
+    moncRf = max(sq_moncRf,0).^2;
+else
+    [moncRc,moncRf] = wbcCoreMon(monObsc(:,3)',monRawc(:,3)',monRawf(:,3)');
+end
 yearRc = unique(xRc(:, 1));
 monthRc = unique(xRc(:, 2)); % Unique month values
 yrRc = repelem(yearRc,12);

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use WBC 1.0, please cite it as below, together with the method papers listed in README.md."
-title: "WBC 1.0 - Wavelet-based Bias Correction"
-version: "1.0"
+message: "If you use WBC, please cite it as below, together with the method papers listed in README.md."
+title: "WBC - Wavelet Bias Correction"
+version: "1.1"
 authors:
   - family-names: Kusumastuti
     given-names: Cilcia
@@ -11,7 +11,7 @@ authors:
   - family-names: Sharma
     given-names: Ashish
 repository-code: "https://github.com/cilcia2025/WBC"
-date-released: "2026-12-04"
+date-released: "2026-12-23"
 references:
   - type: article
     authors:
